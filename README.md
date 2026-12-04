@@ -1,5 +1,3 @@
-<img align="right" width="420" src="./profile/stats.svg" alt="GitHub contribution statistics" />
-
 ### Hi there 👋 I'm xiaoleGun
 - 🌱 I’m learning Android~
 - 📫 Email: xiaolegun@qq.com
@@ -7,7 +5,7 @@
 - 🚩 A staunch communist
 - 💘 “Waiting for love”
 
-<br clear="both" />
+<img width="420" src="./profile/stats.svg" alt="GitHub contribution statistics" />
 
 ### 💻 Environment
 [![Windows](https://img.shields.io/badge/Windows-00BBFF?style=flat-square&logo=Windows&logoColor=FFFFFF&labelColor=00BBFF)](https://www.microsoft.com/windows)
