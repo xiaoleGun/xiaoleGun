@@ -28,6 +28,12 @@ jobs:
       - name: Include private commits in the total
         env:
           PRIVATE_COMMIT_COUNT_TOKEN: ${{ secrets.PRIVATE_COMMIT_COUNT_TOKEN }}
+          ORG_PRIVATE_COMMIT_COUNT_TOKEN_1: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_1 }}
+          ORG_PRIVATE_COMMIT_COUNT_TOKEN_2: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_2 }}
+          ORG_PRIVATE_COMMIT_COUNT_TOKEN_3: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_3 }}
+          ORG_PRIVATE_COMMIT_COUNT_TOKEN_4: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_4 }}
+          ORG_PRIVATE_COMMIT_COUNT_TOKEN_5: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_5 }}
+          ORG_PRIVATE_COMMIT_COUNT_TOKEN_6: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_6 }}
         run: node .github/update-commit-total.mjs profile/stats.svg
 
       - name: Commit updated card

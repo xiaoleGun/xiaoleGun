@@ -1,13 +1,17 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [cardPath] = process.argv.slice(2);
-const token = process.env.PRIVATE_COMMIT_COUNT_TOKEN;
 const author = process.env.GITHUB_REPOSITORY_OWNER;
-if (!token) {
+const credentials = Object.entries(process.env)
+  .filter(([name, token]) => token && (
+    name === "PRIVATE_COMMIT_COUNT_TOKEN" || /^ORG_PRIVATE_COMMIT_COUNT_TOKEN_\d+$/.test(name)
+  ))
+  .map(([secretName, token]) => ({ secretName, token }));
+if (credentials.length === 0) {
   process.exit(0);
 }
 
-async function* githubPages(path, query, readingCommits = false) {
+async function* githubPages({ secretName, token }, path, query, readingCommits = false) {
   const url = new URL(path, "https://api.github.com");
   url.search = new URLSearchParams({ ...query, per_page: 100 });
 
@@ -30,7 +34,7 @@ async function* githubPages(path, query, readingCommits = false) {
       const permissions = readingCommits && [403, 404].includes(response.status)
         ? " Grant the token Contents: read for the selected repositories."
         : "";
-      throw new Error(`Unable to ${operation} (HTTP ${response.status}).${permissions}`);
+      throw new Error(`${secretName}: Unable to ${operation} (HTTP ${response.status}).${permissions}`);
     }
 
     yield await response.json();
@@ -41,18 +45,26 @@ async function* githubPages(path, query, readingCommits = false) {
 }
 
 let privateTotal = 0;
-let privateRepositories = 0;
-for await (const repositories of githubPages("/user/repos", { visibility: "private" })) {
-  privateRepositories += repositories.length;
-  for (const { name, owner } of repositories) {
-    const path = `/repos/${encodeURIComponent(owner.login)}/${encodeURIComponent(name)}/commits`;
-    for await (const commits of githubPages(path, { author }, true)) {
-      privateTotal += commits.length;
+const countedRepositories = new Set();
+for (const credential of credentials) {
+  let visibleRepositories = 0;
+  for await (const repositories of githubPages(credential, "/user/repos", { visibility: "private" })) {
+    visibleRepositories += repositories.length;
+    for (const { id, name, owner } of repositories) {
+      if (countedRepositories.has(id)) {
+        continue;
+      }
+
+      const path = `/repos/${encodeURIComponent(owner.login)}/${encodeURIComponent(name)}/commits`;
+      for await (const commits of githubPages(credential, path, { author }, true)) {
+        privateTotal += commits.length;
+      }
+      countedRepositories.add(id);
     }
   }
-}
-if (privateRepositories === 0) {
-  throw new Error("The configured token has no visible private repositories");
+  if (visibleRepositories === 0) {
+    throw new Error(`${credential.secretName}: No visible private repositories`);
+  }
 }
 
 const card = readFileSync(cardPath, "utf8");
