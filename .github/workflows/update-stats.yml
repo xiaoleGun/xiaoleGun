@@ -1,0 +1,38 @@
+name: Update GitHub stats card
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+concurrency: update-stats
+
+jobs:
+  update-stats:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&include_all_commits=true&show_icons=true&theme=buefy&hide_border=true
+          path: profile/stats.svg
+          core_version: '' # Use the renderer bundled with the pinned action.
+          fail_on_error: 'true'
+
+      - name: Commit updated card
+        run: |
+          sed -i 's/[[:blank:]]*$//' profile/stats.svg
+          git add -- profile/stats.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update GitHub stats card'
+          git push

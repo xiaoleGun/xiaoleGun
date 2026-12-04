@@ -1,4 +1,4 @@
-<img align="right" width="420" src="https://github-readme-stats-sigma-five.vercel.app/api?username=xiaoleGun&include_all_commits=true&show_icons=true&theme=buefy&count_private=true&hide_border=true" />
+<img align="right" width="420" src="./profile/stats.svg" alt="GitHub contribution statistics" />
 
 ### Hi there 👋 I'm xiaoleGun
 - 🌱 I’m learning Android~
@@ -19,8 +19,10 @@
 
 ### 📱 Devices
 [![Xiaomi 6X](https://img.shields.io/badge/Xiaomi%206X-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/a/h/6181.html)
+[![Redmi K60](https://img.shields.io/badge/Redmi%20K60-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/redmi-k60)
+[![Redmi K60 Pro](https://img.shields.io/badge/Redmi%20K60%20Pro-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/redmi-k60-pro)
+[![Xiaomi 11](https://img.shields.io/badge/Xiaomi%2011-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/mi11)
 [![iPhone 17 Pro](https://img.shields.io/badge/iPhone%2017%20Pro-4F4F4F?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=4F4F4F)](https://www.apple.com/iphone/)
-[![iQOO Neo5 lite](https://img.shields.io/badge/iQOO%20Neo5%20Lite-FFD306?style=flat-square)](https://www.vivo.com.cn/vivo/iqooneo5lite/)
 [![MacBook Pro 2021](https://img.shields.io/badge/MacBook%20Pro%202021-4F4F4F?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=4F4F4F)](https://www.apple.com/macbook-pro/)
 
 ---
