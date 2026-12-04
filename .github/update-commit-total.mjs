@@ -1,9 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const [cardPath, rawTotal] = process.argv.slice(2);
-const total = Number(rawTotal);
-if (!/^\d+$/.test(rawTotal) || !Number.isSafeInteger(total)) {
-  throw new Error("Expected a non-negative GitHub commit count");
+const [cardPath, rawPrivateTotal] = process.argv.slice(2);
+const privateTotal = Number(rawPrivateTotal);
+if (!/^\d+$/.test(rawPrivateTotal) || !Number.isSafeInteger(privateTotal)) {
+  throw new Error("Expected a non-negative private commit count");
 }
 
 const card = readFileSync(cardPath, "utf8");
@@ -15,15 +15,13 @@ if (descriptions.length !== 1 || [...card.matchAll(visibleCount)].length !== 1) 
 }
 
 const publicTotal = Number(descriptions[0][2]);
-if (total < publicTotal) {
-  throw new Error("Authenticated commit total is smaller than the public total");
+const total = publicTotal + privateTotal;
+if (!Number.isSafeInteger(total)) {
+  throw new Error("Combined commit count is out of range");
 }
 
-if (total > publicTotal) {
-  const displayTotal = new Intl.NumberFormat("en", {
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format(total).toLowerCase();
+if (privateTotal > 0) {
+  const displayTotal = total.toLocaleString("en-US");
   const updatedCard = card
     .replace(description, (_, prefix) => `${prefix}${total}`)
     .replace(visibleCount, (_, prefix, suffix) => `${prefix}${displayTotal}${suffix}`);
