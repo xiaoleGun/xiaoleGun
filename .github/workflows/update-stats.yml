@@ -25,6 +25,18 @@ jobs:
           core_version: '' # Use the renderer bundled with the pinned action.
           fail_on_error: 'true'
 
+      - name: Include private commits in the total
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_COMMIT_COUNT_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            exit 0
+          fi
+          total=$(gh api --method GET search/commits \
+            -f "q=author:$GITHUB_REPOSITORY_OWNER" -F per_page=1 \
+            --jq 'if .incomplete_results == false and (.total_count | type) == "number" then .total_count else error("Incomplete commit search") end')
+          env -u GH_TOKEN node .github/update-commit-total.mjs profile/stats.svg "$total"
+
       - name: Commit updated card
         run: |
           sed -i 's/[[:blank:]]*$//' profile/stats.svg
