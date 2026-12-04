@@ -23,6 +23,7 @@
 [![Redmi K60](https://img.shields.io/badge/Redmi%20K60-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/redmi-k60)
 [![Redmi K60 Pro](https://img.shields.io/badge/Redmi%20K60%20Pro-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/redmi-k60-pro)
 [![Xiaomi 11](https://img.shields.io/badge/Xiaomi%2011-ED9121?style=flat-square&logo=xiaomi&logoColor=FFFFFF&labelColor=ED9121)](https://www.mi.com/mi11)
+[![Pixel 4a](https://img.shields.io/badge/Pixel%204a-4285F4?style=flat-square&logo=google&logoColor=FFFFFF&labelColor=4285F4)](https://blog.google/products-and-platforms/devices/pixel/pixel4a-new-helpful-google-phone/)
 [![iPhone 17 Pro](https://img.shields.io/badge/iPhone%2017%20Pro-4F4F4F?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=4F4F4F)](https://www.apple.com/iphone/)
 [![MacBook Pro 2021](https://img.shields.io/badge/MacBook%20Pro%202021-4F4F4F?style=flat-square&logo=apple&logoColor=FFFFFF&labelColor=4F4F4F)](https://www.apple.com/macbook-pro/)
 
