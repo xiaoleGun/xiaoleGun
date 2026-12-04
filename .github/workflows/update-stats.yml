@@ -27,23 +27,8 @@ jobs:
 
       - name: Include private commits in the total
         env:
-          GH_TOKEN: ${{ secrets.PRIVATE_COMMIT_COUNT_TOKEN }}
-        run: |
-          if [[ -z "$GH_TOKEN" ]]; then
-            exit 0
-          fi
-          private_total=$(gh api --method GET search/commits \
-            -f "q=author:$GITHUB_REPOSITORY_OWNER is:private" -F per_page=1 \
-            --jq 'if .incomplete_results == false and (.total_count | type) == "number" then .total_count else error("Incomplete commit search") end')
-          if [[ "$private_total" == 0 ]]; then
-            private_repos=$(gh api --method GET user/repos -f visibility=private -F per_page=1 --jq length)
-            if [[ "$private_repos" == 0 ]]; then
-              echo '::error::The configured token has no visible private repositories.'
-              exit 1
-            fi
-            echo '::notice::No private commits matched the configured token.'
-          fi
-          env -u GH_TOKEN node .github/update-commit-total.mjs profile/stats.svg "$private_total"
+          PRIVATE_COMMIT_COUNT_TOKEN: ${{ secrets.PRIVATE_COMMIT_COUNT_TOKEN }}
+        run: node .github/update-commit-total.mjs profile/stats.svg
 
       - name: Commit updated card
         run: |
