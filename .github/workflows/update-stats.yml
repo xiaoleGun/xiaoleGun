@@ -22,10 +22,10 @@ jobs:
           card: stats
           options: username=${{ github.repository_owner }}&include_all_commits=true&show_icons=true&theme=buefy&hide_border=true
           path: profile/stats.svg
-          core_version: '' # Use the renderer bundled with the pinned action.
+          core_version: '' # Keep the bundled renderer in sync with the rank adjustment.
           fail_on_error: 'true'
 
-      - name: Include private commits in the total
+      - name: Include private commits in the total and rank
         env:
           PRIVATE_COMMIT_COUNT_TOKEN: ${{ secrets.PRIVATE_COMMIT_COUNT_TOKEN }}
           ORG_PRIVATE_COMMIT_COUNT_TOKEN_1: ${{ secrets.ORG_PRIVATE_COMMIT_COUNT_TOKEN_1 }}

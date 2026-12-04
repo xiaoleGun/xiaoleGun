@@ -100,21 +100,48 @@ for (const credential of credentials) {
 const card = readFileSync(cardPath, "utf8");
 const description = /(<desc id="descId">[^<]*?\bTotal Commits\s*:\s*)(\d+)(?=,|<\/desc>)/g;
 const visibleCount = /(<text\b[^>]*\bdata-testid="commits"[^>]*>\s*)[\d.,]+[a-zA-Z]?(\s*<\/text>)/g;
-const descriptions = [...card.matchAll(description)];
-if (descriptions.length !== 1 || [...card.matchAll(visibleCount)].length !== 1) {
-  throw new Error("Expected one commit total in the card and its description");
-}
+const titleRank = /(<title id="titleId">[^<]*, Rank: )([^<]+)(<\/title>)/g;
+const rankIcon = /(<text\b[^>]*\bdata-testid="level-rank-icon"[^>]*>\s*)([A-Z][+-]?)(\s*<\/text>)/g;
+const rankAnimation = /(@keyframes rankAnimation\s*\{\s*from\s*\{\s*stroke-dashoffset:\s*([^;{}]+);\s*\}\s*to\s*\{\s*stroke-dashoffset:\s*)([^;{}]+)(;\s*\}\s*\})/g;
 
-const publicTotal = Number(descriptions[0][2]);
-const total = publicTotal + privateTotal;
-if (!Number.isSafeInteger(total)) {
-  throw new Error("Combined commit count is out of range");
-}
+// GitHub Readme Stats Core 2.3.1 all-time commit scoring and rank thresholds.
+const rankThresholds = [
+  [1, "S"], [12.5, "A+"], [25, "A"], [37.5, "A-"], [50, "B+"],
+  [62.5, "B"], [75, "B-"], [87.5, "C+"], [100, "C"],
+];
 
 if (privateTotal > 0) {
+  const [descriptions, counts, titles, icons, rings] = [
+    description, visibleCount, titleRank, rankIcon, rankAnimation,
+  ].map((pattern) => [...card.matchAll(pattern)]);
+  if ([descriptions, counts, titles, icons, rings].some((matches) => matches.length !== 1)) {
+    throw new Error("Expected one commit total and one rank in the generated card");
+  }
+
+  const publicTotal = Number(descriptions[0][2]);
+  const total = publicTotal + privateTotal;
+  if (!Number.isSafeInteger(total)) {
+    throw new Error("Combined commit count is out of range");
+  }
+
+  const circumference = Number(rings[0][2]);
+  const offset = Number(rings[0][3]);
+  if (!Number.isFinite(circumference) || circumference <= 0 || !Number.isFinite(offset) ||
+      offset < 0 || offset > circumference || titles[0][2] !== icons[0][2]) {
+    throw new Error("Invalid rank in the generated card");
+  }
+
+  // Apply only the change in the commits term to the percentile encoded in the ring.
+  const rankGain = (2 / 12) * (2 ** (-publicTotal / 1000) - 2 ** (-total / 1000));
+  const updatedOffset = Math.max(0, offset - circumference * rankGain);
+  const percentile = (updatedOffset / circumference) * 100;
+  const [, level] = rankThresholds.find(([threshold]) => percentile <= threshold);
   const displayTotal = total.toLocaleString("en-US");
   const updatedCard = card
     .replace(description, (_, prefix) => `${prefix}${total}`)
-    .replace(visibleCount, (_, prefix, suffix) => `${prefix}${displayTotal}${suffix}`);
+    .replace(visibleCount, (_, prefix, suffix) => `${prefix}${displayTotal}${suffix}`)
+    .replace(titleRank, (_, prefix, oldLevel, suffix) => `${prefix}${level}${suffix}`)
+    .replace(rankIcon, (_, prefix, oldLevel, suffix) => `${prefix}${level}${suffix}`)
+    .replace(rankAnimation, (_, prefix, oldCircumference, oldOffset, suffix) => `${prefix}${updatedOffset}${suffix}`);
   writeFileSync(cardPath, updatedCard);
 }
