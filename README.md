@@ -1,11 +1,14 @@
 ### Hi there 👋 I'm xiaoleGun
+
+<img align="right" width="45%" src="./profile/stats.svg" alt="GitHub contribution statistics" />
+
 - 🌱 I’m learning Android~
 - 📫 Email: xiaolegun@qq.com
 - 🎓 A student at BPU
 - 🚩 A staunch communist
 - 💘 “Waiting for love”
 
-<img width="420" src="./profile/stats.svg" alt="GitHub contribution statistics" />
+<br clear="both" />
 
 ### 💻 Environment
 [![Windows](https://img.shields.io/badge/Windows-00BBFF?style=flat-square&logo=Windows&logoColor=FFFFFF&labelColor=00BBFF)](https://www.microsoft.com/windows)
@@ -28,6 +31,12 @@
 ### 💖 Sponsorship for servers
 🙏 Thanks to everyone :heart: :heart: :heart:
 
-<img src="https://raw.githubusercontent.com/xiaoleGun/DELL-R14-3437-Hackintosh-for-OpenCore/main/Alipay.png" alt="Alipay QR" width="30%">&nbsp;&nbsp;<img src="https://raw.githubusercontent.com/xiaoleGun/DELL-R14-3437-Hackintosh-for-OpenCore/main/WeChat.png" alt="WeChat Pay QR" width="30%">
+| Alipay | WeChat Pay |
+| :---: | :---: |
+| <img src="./profile/alipay-qr.png" alt="Alipay QR" width="120" /> | <img src="./profile/wechat-pay-qr.png" alt="WeChat Pay QR" width="120" /> |
+
+**USDC · USDT · BNB (BNB Smart Chain / BSC)**
+
+`0x98dAC6906edC88721B10a82C387482635bDa93D1`
 
 [⚡ 爱发电](https://afdian.com/a/xiaoleGun)
