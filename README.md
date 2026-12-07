@@ -3,7 +3,7 @@
 <img align="right" width="45%" src="./profile/stats.svg" alt="GitHub contribution statistics" />
 
 - 🌱 I’m learning Android~
-- 📫 Email: xiaolegun@qq.com
+- 📫 Email: xiaolegun@gmail.com
 - 🎓 A student at BPU
 - 🚩 A staunch communist
 - 💘 “Waiting for love”
